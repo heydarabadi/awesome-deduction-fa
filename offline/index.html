@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="fa" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>هنر استنتاج | فهرست فارسی</title>
+<style>
+@font-face{font-family:v;src:url(assets/regular.woff2)}@font-face{font-family:v;src:url(assets/bold.woff2);font-weight:bold}
+*{box-sizing:border-box}body{margin:0;color:#142e48;font:16px/1.9 v,Tahoma;background:#f7f9fc}header{background:#102844;color:white}main,.wrap{max-width:1020px;padding:0 24px;margin:auto}a{color:#1454ad;text-decoration:none}a:hover{text-decoration:underline}button,input,textarea{font:inherit;color:inherit}button,summary,input[type=checkbox]{cursor:pointer}button{border:0;background:transparent;padding:5px 12px;border-radius:7px}button:hover,summary:hover{background:#e8effb}header button:hover{background:#23456a}
+.top,nav,summary,.line{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.top{justify-content:space-between;padding:18px 0;border-bottom:1px solid #ffffff26}.brand{font:bold 17px monospace;letter-spacing:1px;color:#8ce5de}#search{background:#ffffff10;border:1px solid #ffffff55;padding:6px 15px;border-radius:8px;width:min(345px,100%)}::placeholder{color:#647995}#search::placeholder{color:#d2dfef}
+.hero{position:relative;isolation:isolate;padding:29px 0 34px}.hero svg{position:absolute;height:100%;width:36%;left:0;top:0;z-index:-1;background:radial-gradient(#92d9ea30 1px,transparent 1px) center/14px 14px}
+h1{font-size:clamp(34px,5vw,54px);line-height:1.55;margin:0}p{margin:8px 0 16px}.hero p{color:#ccdaeb}.primary{background:#92ecdd;color:#102844;font-weight:bold;padding:7px 21px;border-radius:7px}progress{width:128px;height:7px;accent-color:#83ebdf}nav{border-bottom:1px solid #cad6e4;gap:20px;margin-bottom:24px}nav button{padding:16px 3px;border-radius:0;border-bottom:3px solid transparent}nav .active{color:#1454ad;border-color:currentColor;font-weight:bold}
+details,article{background:white;border:1px solid #d6dfeb;border-radius:10px;margin:12px 0;overflow:hidden}summary{padding:16px 20px;list-style:none}summary::-webkit-details-marker{display:none}summary:after{content:'＋';color:#2367a6;font-size:21px;margin-right:auto}details[open]>summary:after{content:'−'}details[open]>summary{background:#edf4fe}small,.muted,footer{color:#556b83}.num{color:#2358a1;background:#e9f1fc;font-size:14px;padding:3px 11px;border-radius:5px}summary .muted{max-width:42%;direction:ltr;line-height:1.4}.cnt{margin-right:auto}.cnt+span{font-size:14px}summary:has(.cnt):after{margin-right:0}article,.body{padding:20px 24px}.body{max-width:810px}h2,h3{margin:0 0 8px}h2{font-size:22px}h3{font-size:18px}.reading{padding:14px 18px;background:#edf8f7;border-right:4px solid #369588;margin:18px 0}label{display:block;padding:13px 0;border-bottom:1px solid #e4e9ef;cursor:pointer}input[type=checkbox]{width:18px;height:18px;accent-color:#17786c;vertical-align:middle;margin-left:9px}label:has(:checked){color:#197064}textarea{width:100%;padding:12px;border:1px solid #bbc9db;border-radius:7px;resize:vertical}footer{margin:27px 0 60px;border-top:1px solid #dae2ee;padding-top:16px}footer button,.choice,.action{border:1px solid #b5c6db;margin:4px 0 4px 8px;color:#164b91}.right{background:#d9f6ec}.wrong{background:#ffe5de}strong{font-size:18px}#msg{color:#883b12}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #f59833}details details{padding:0 14px 6px}details details summary{padding:8px 0}
+@media(max-width:670px){main,.wrap{padding:0 15px}.hero svg{width:28%;height:90px;top:7px}.hero p{max-width:78%}.hero{padding:18px 0}summary,.body,article{padding:13px}.top{gap:10px}nav,.line,summary{gap:9px}nav button{font-size:14px}summary .muted{display:none}.brand{font-size:14px}strong{font-size:16px}progress{width:70px}#search{width:100%}}
+.day{padding:18px 0;border-bottom:1px solid #d6dfeb;scroll-margin-top:12px}.day label{border:0;padding:0 0 7px}.day p{margin:8px 0}.day textarea{font-size:15px;display:block;margin-top:12px}.day a{display:block;overflow-wrap:anywhere}.day:has(:checked) label{color:#196850}.day .case{background:#edf8f7;padding:12px}.day:target{border-top:3px solid #008477}.week .body{max-width:100%}.day bdi{direction:ltr;unicode-bidi:isolate}summary .muted{overflow-wrap:anywhere} .day details{margin:8px 0}
+.day .brief{background:#f1f8f8;border-color:#cfe4e4;padding:0 16px}.brief>summary,.brief[open]>summary{color:#10665e;background:transparent;font-weight:bold;padding:10px 0}.brief summary:hover{color:#10365b}.brief ul{padding-inline-start:22px;margin:4px 0 15px}.brief li::marker{color:#188579}.day .activity{display:block;color:#17519b;margin-top:12px}
+</style>
+<header><div class="wrap"><div class="top"><div class="brand" dir="ltr">✦ Awesome Deduction / FA</div><input id="search" type="search" placeholder="جست‌وجو در درس‌ها، کتاب‌ها و معماها…" aria-label="جست‌وجو"></div>
+<div class="hero"><svg viewBox="0 0 320 240" fill="none" stroke="#83e9db" aria-hidden="true"><g transform="rotate(18 160 120)" id="print"></g><path stroke-width="2" d="M56 61V29H89 M231 29H264V61 M56 179V211H89 M231 211H264V179"/><path stroke="#f9b46b" stroke-width="2" d="M42 146H278"/><circle cx="211" cy="146" r="6" fill="#f9b46b" stroke="none"/></svg>
+<h1>هنر استنتاج</h1><p>از مشاهدهٔ اولین سرنخ تا حل پرونده در ۸ هفته، ۵۶ روز مطالعه و تمرین</p>
+<div class="line"><a class="primary" id="next" href="#w1">شروع تمرین</a><progress max="56" value="0" aria-label="تمرین‌های انجام شده"></progress><span id="stat"></span></div></div></div></header>
+<main><nav><button data-tab="weeks">مسیر یادگیری</button><button data-tab="books">کتابخانه</button><button data-tab="quiz">معماها</button><button data-tab="notes">دفتر من</button></nav>
+<div id="msg" role="status"></div><section id="list"></section>
+<footer>پیشرفت و یادداشت‌ها در همین مرورگر ذخیره می‌شوند. برای نگهداری یک نسخهٔ مستقل، خروجی بگیر.<br><button id="backup">دریافت پشتیبان</button><button id="restore">بازیابی پشتیبان</button><input id="file" type="file" accept=".json" hidden><a href="https://github.com/heydarabadi/awesome-deduction-fa">راهنمای GitHub</a></footer></main>
+<script src="assets/data.js"></script><script>
+const $=s=>document.querySelector(s),fa=n=>String(n).replace(/\d/g,c=>'۰۱۲۳۴۵۶۷۸۹'[c]),list=$('#list'),q=$('#search'),key='awesome.deduction.fa.v1'
+for(let i=0;i<13;i++){let x=74-i*5.5,y=90-i*6;$('#print').innerHTML+='<path stroke-width="2.7" stroke-linecap="round" stroke-dasharray="'+(82+i*8)+' 7 '+(45+i*6)+' 8" d="M'+(160-x)+' '+(176-i*4)+' Q'+(161-x)+' 157 '+(160-x)+' 112 A'+x+' '+y+' 0 0 1 '+(160+x)+' 112 Q'+(162+x)+' 158 '+(132+x)+' '+(204-i*4)+'"/>'}
+let state={done:{},notes:{}},tab='weeks'
+try{state=JSON.parse(localStorage.getItem(key))||state}catch{}
+function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch{$('#msg').textContent='مرورگر اجازهٔ ذخیره نداد. پیش از بستن، پشتیبان بگیر.'}}
+const slot=(i,j)=>j<5?5*i+j:40+2*i+j-5
+function count(i){return Array.from({length:7},(_,j)=>state.done[slot(i,j)]).filter(Boolean).length}
+function progress(){let n=weeks.reduce((a,w,i)=>a+count(i),0),k=schedule.findIndex((d,i)=>!state.done[slot(Math.floor(i/7),i%7)])
+$('progress').value=n;$('#stat').textContent=fa(n)+' از ۵۶ روز';$('#next').href='#d'+(k<0?1:k+1);$('#next').textContent=n===56?'مرور دوره':n?'ادامهٔ تمرین':'شروع تمرین'
+document.querySelectorAll('.cnt').forEach(e=>e.textContent=fa(count(+e.dataset.i))+' از ۷')}
+const days=i=>schedule.slice(7*i,7*i+7)
+const dailyNote=d=>'<textarea rows="2" data-note="day'+d.day+'" aria-label="یادداشت روز '+fa(d.day)+'" placeholder="یادداشت روز '+fa(d.day)+' · پاسخ، میزان اطمینان و اصلاحات"></textarea>'
+const daily=(w,i)=>days(i).map((d,j)=>'<section class="day" id="d'+d.day+'"><label><input type="checkbox" data-id="'+slot(i,j)+'" '+(state.done[slot(i,j)]?'checked':'')+'><b>روز '+fa(d.day)+' · '+d.title+'</b></label><a target="_blank" rel="noopener" href="'+d.url+'"><bdi>'+d.book+'</bdi> · '+d.range+' ↗</a><details class="brief"><summary>خلاصهٔ فارسی و نکات مهم</summary><p>'+d.summary+'</p><b>نکات مهم</b><ul>'+d.tips.map(t=>'<li>'+t+'</li>').join('')+'</ul></details><b class="activity">تمرین</b><p>'+d.action+'</p>'+(d.case?'<p class="case">'+d.case+'</p>':'')+dailyNote(d)+(d.case?w.hints:'')+'</section>').join('')
+const norm=s=>s.replace(/[\s‌ـِٔ]/g,'').replace(/ي/g,'ی').replace(/ك/g,'ک').toLowerCase()
+const link=(w)=>'<a href="'+w.pdf+'" target="_blank">'+w.book+' ↗</a>　<a download href="'+w.pdf+'">دانلود کتاب</a>'
+const note=i=>'<textarea rows="4" data-note="'+i+'" aria-label="یادداشت هفته '+fa(i+1)+'" placeholder="چه دیدم؟ چه حدسی دارم؟ چه چیزی نظرم را عوض می‌کند؟"></textarea>'
+function show(){
+let route=location.hash.slice(1),day=/^d([1-9]|[1-4]\d|5[0-6])$/.test(route)?Number(route.slice(1)):0,idx=day?Math.floor((day-1)/7):/^w[1-8]$/.test(route)?+route[1]-1:-1
+tab=['books','quiz','notes'].includes(route)?route:'weeks'
+document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab))
+let match=s=>norm(s).includes(norm(q.value)),html='',seen=new Set()
+if(!q.value)html=['<p class="muted">روی نام کتاب هر روز بزن تا صفحهٔ شروع باز شود. هر دو سر بازه را بخوان. شماره‌ها مربوط به فایل PDF هستند. روزانه ۱۵ تا ۲۵ دقیقه مطالعه و ۱۰ تا ۱۵ دقیقه تمرین کن. <a href="Reading.pdf" target="_blank">گزیدهٔ ۱۳۸ صفحه‌ای دوره</a></p>','<h2>هشت منبع انگلیسی</h2><p>روی نام کتاب بزن تا متن کامل باز شود. برای رفتن مستقیم به بخش پیشنهادی، روی شمارهٔ هفته در فهرست زیر هر کتاب بزن. برای کتاب هیور و راهنمای اطلاعات نادرست به اینترنت نیاز داری.</p>','<p>در هر پرونده یک پاسخ انتخاب کن و دلیلش را بخوان.</p>','<p>نتیجهٔ هفتهٔ اول و آخر را مقایسه کن. چند حدس اشتباه داشتی که به آن‌ها خیلی مطمئن بودی؟</p>'][['weeks','books','quiz','notes'].indexOf(tab)]
+weeks.forEach((w,i)=>{
+let num='هفتهٔ '+fa(i+1),a=w.quiz,heading=num+' · '+w.name
+if(tab==='books'){if(seen.has(w.book))return;seen.add(w.book)
+let same=weeks.map((v,k)=>v.book===w.book?'<p><a target="_blank" href="'+v.pdf+'#reading">هفتهٔ '+fa(k+1)+'</a> · '+v.guide+'</p>':'').join('')
+if(match(w.book+w.author+same))html+='<article><h3>'+link(w)+'</h3>'+w.author+same+'<a href="'+w.source+'" target="_blank" rel="noopener">منبع دریافت کتاب ↗</a></article>';return}
+if(tab==='notes'){if(match(heading+(state.notes[i]||'')+days(i).map(d=>state.notes['day'+d.day]||'').join(' ')))html+='<article><h3>'+heading+'</h3>'+note(i)+days(i).map(d=>'<a href="#d'+d.day+'">روز '+fa(d.day)+' · '+d.title+'</a>'+dailyNote(d)).join('')+'</article>';return}
+if(tab==='quiz'){if(match(heading+a.slice(0,3).join(' ')))html+='<article><small>'+heading+'</small><h3>'+a[0]+'</h3><p>'+a[1]+'</p>'+a[2].split('|').map((x,j)=>'<button class="choice" data-i="'+i+'" data-j="'+j+'">'+x+'</button>').join('')+'<div role="status"></div></article>';return}
+if(!match([heading,w.intro,...days(i).map(d=>'روز '+fa(d.day)+' '+d.title+' '+d.summary+' '+d.tips.join(' ')+' '+d.action+' '+d.range+' '+d.case),w.guide,w.book,w.goal,...(w.extra||[])].join(' ')))return
+html+='<details class="week" id="week'+i+'" '+(i===idx||q.value?'open':'')+'><summary><span class="num">'+num+'</span><strong>'+w.name+'</strong><span class="muted">'+w.book+'</span><small class="cnt" data-i="'+i+'"></small></summary><div class="body">'+w.intro+daily(w,i)+'<h3>جمع‌بندی هفته</h3>'+note(i)+'<p><b>معیار پیشرفت ‌ـ‌ </b>'+w.goal+'</p><a href="'+w.path+'/print.html">نسخهٔ چاپی درس</a>　<a download href="'+w.path+'/notes.txt">دفتر متنی</a>　<a href="#w'+(i===7?1:i+2)+'">'+(i===7?'مرور هفتهٔ اول':'هفتهٔ بعد')+'</a></div></details>'})
+if(tab==='books'){let more=extras.filter(b=>match(b.join(' '))).map(([n,t,u,p,l,f,pages])=>'<article><small>'+n+' · '+fa(pages)+' صفحه</small><h3><a href="'+f+'" target="_blank">'+t+'</a></h3>'+u+'<p>'+p+'</p>'+weeks.map((w,i)=>w.extra?.[0]===t?'<a target="_blank" href="'+w.extra[3]+'">هفتهٔ '+fa(i+1)+' · '+w.extra[2]+'</a><br>':'').join('')+'<a download href="'+f+'">دانلود کتاب کامل</a>　<a target="_blank" rel="noopener" href="'+l+'">منبع دریافت ↗</a></article>').join('')
+if(more)html+='<h2>مطالعهٔ تکمیلی رایگان</h2>'+more}
+if(q.value){
+let results=[]
+weeks.forEach((v,i)=>{
+let label='هفتهٔ '+fa(i+1)+' · '+v.name
+if(tab!=='weeks'&&match([label,v.author,v.book,v.guide,v.intro,...(v.extra||[]),...days(i).map(d=>'روز '+fa(d.day)+' '+d.title+' '+d.summary+' '+d.tips.join(' ')+' '+d.action+' '+d.case)].join(' ')))results.push('<a href="#w'+(i+1)+'">'+label+'</a>')
+if(tab!=='quiz'&&match(v.quiz.slice(0,3).join(' ')))results.push('<a href="#quiz" data-find="'+i+'">معما · '+v.quiz[0]+'</a>')
+})
+if(tab!=='books')extras.forEach(b=>{if(match(b.join(' ')))results.push('<a href="'+b[5]+'" target="_blank" rel="noopener">'+b[1]+'</a>')})
+if(results.length)html+='<article><h3>در بخش‌های دیگر</h3>'+results.join('<br>')+'</article>'
+}
+list.innerHTML=html||'در این بخش نتیجه‌ای پیدا نشد. بخش دیگری را امتحان کن.'
+if(q.value.trim()&&tab==='weeks')document.querySelectorAll('.brief').forEach(el=>{el.open=match(el.querySelector('p').textContent+' '+el.querySelector('ul').textContent)})
+document.querySelectorAll('textarea').forEach(el=>el.value=state.notes[el.dataset.note]||'');progress()
+if(idx>=0&&!q.value)$(day?'#d'+day:'#week'+idx).scrollIntoView()}
+function go(){q.value='';show()}
+window.onhashchange=go;q.oninput=show
+$('nav').onclick=e=>{let t=e.target.dataset.tab;if(t){if(location.hash==='#'+t)go();else location.hash=t}}
+$('#next').onclick=e=>{if(location.hash===e.target.hash)go()}
+list.oninput=e=>{let el=e.target;if(el.matches('textarea'))state.notes[el.dataset.note]=el.value;else if(el.matches('input'))state.done[el.dataset.id]=el.checked;save();progress()}
+list.onclick=e=>{let b=e.target;if(b.dataset.find!==undefined){e.preventDefault();let i=+b.dataset.find;location.hash='quiz';setTimeout(()=>{q.value=weeks[i].quiz[0];show()},60);return}if(!b.matches('.choice'))return;let a=weeks[b.dataset.i].quiz;b.parentNode.querySelectorAll('button').forEach(x=>x.className='choice');let ok=+b.dataset.j===a[3];b.classList.add(ok?'right':'wrong');b.parentNode.lastElementChild.textContent=(ok?'درست است. ':'دوباره بررسی کن. ')+a[4]}
+$('#backup').onclick=()=>{let a=document.createElement('a');a.download='دفتر-استنتاج.json';a.href=URL.createObjectURL(new Blob([JSON.stringify(state)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
+$('#restore').onclick=()=>$('#file').click()
+$('#file').onchange=async e=>{try{let x=JSON.parse(await e.target.files[0].text());if(![x.done,x.notes].every(o=>o&&o.constructor===Object)||Object.values(x.notes).some(n=>typeof n!=='string')||Object.values(x.done).some(n=>typeof n!=='boolean'))throw Error();if(confirm('یادداشت‌ها و پیشرفت فعلی با محتوای فایل جایگزین شوند؟')){state=x;save();go()}}catch{$('#msg').textContent='فایل پشتیبان قابل خواندن نیست.'}e.target.value=''}
+go()
+</script></html>
