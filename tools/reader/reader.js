@@ -2,7 +2,7 @@
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],fa=n=>String(n).replace(/\d/g,c=>'۰۱۲۳۴۵۶۷۸۹'[c]).replace('.', '٫')
 const norm=s=>s.toLowerCase().replace(/[۰-۹]/g,c=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(c)).replace(/[\s‌ـِٔ]/g,'').replace(/ي/g,'ی').replace(/ك/g,'ک')
 const key='awesome.deduction.fa.v1',slot=n=>{let i=Math.floor((n-1)/7),j=(n-1)%7;return j<5?5*i+j:40+2*i+j-5}
-const tabs=$('#tabs'),chapter=$('#chapters'),query=$('#query'),lesson=$('#lesson')
+const chapter=$('#chapters'),query=$('#query'),lesson=$('#lesson')
 let state={done:{},notes:{}},day=1,route='',observer
 try{state=JSON.parse(localStorage.getItem(key))||state}catch{}
 function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch{$('#status').textContent='مرورگر اجازهٔ ذخیره نداد. پیش از خروج، پشتیبان بگیر.'}}
@@ -10,23 +10,27 @@ function done(n){return !!state.done[slot(n)]}
 function resume(){return schedule.find(d=>!done(d.day))?.day||1}
 function progress(){
  let total=schedule.filter(d=>done(d.day)).length
- $('#progress').value=total;$('#score').textContent=fa(total)+' از ۵۶ روز'
- $('#resume').href='#d'+resume();$('#resume').textContent=total===56?'مرور دوره':total?'ادامه · روز '+fa(resume()):'شروع روز ۱'
+ $('#completion').value=total;$('#score').textContent=fa(total)+' از ۵۶ روز'
+ $('#resume').href='#d'+resume();$('#resume').textContent=total===56?'مرور':total?'ادامه':'شروع'
+ $('#resume').title='روز '+fa(resume())
+ $('#guideLink').removeAttribute('aria-current')
+ $('#resume').removeAttribute('aria-current')
+ $(route==='guide'?'#guideLink':'#resume').setAttribute('aria-current','page')
  all('[data-day]').forEach(x=>x.classList.toggle('done',done(+x.dataset.day)))
- all('[data-count]').forEach(x=>{let a=+x.dataset.count*7;x.textContent=fa(schedule.slice(a,a+7).filter(d=>done(d.day)).length)+' از ۷'})
 }
-const dailyLink=d=>`<a data-day="${d.day}" class="${d.day===day?'active':''}" href="#d${d.day}"><i>${fa(d.day)}</i>${d.title}</a>`
+const dailyLink=d=>`<a data-day="${d.day}" ${d.day===day?'aria-current="page"':""} class="${d.day===day?'active':''}" href="#d${d.day}"><span>${fa(String(d.day).padStart(2,"0"))}</span>${d.title}</a>`
 const dayName=n=>fa(n)+' · '+schedule[n-1].title
 function drawer(on){document.body.classList.toggle('drawer',on);$('#shade').hidden=!on;$('#menu').setAttribute('aria-expanded',on)}
 function navigation(){
  let q=norm(query.value)
- let html='<div class="subnav"><button id="closeMenu">بستن ×</button>'+tabs.innerHTML+'</div>'
+ const links=[['guide','راهنمای مطالعه'],['weeks','مسیر هشت هفته'],['books','کتابخانه و جست‌وجوی صفحه'],['quiz','معماهای هفتگی'],['tools','ابزارهای تمرین'],['notes','دفتر من']]
+ let html=q?'':'<h2>کتاب</h2>'+links.map(([id,label])=>`<a href="#${id}" ${route===id?'aria-current="page"':''}>${label}</a>`).join('')
  let results=0
  weeks.forEach((w,i)=>{
  let matches=schedule.slice(i*7,i*7+7).filter(d=>!q||norm([w.name,'روز '+d.day,...Object.values(d),...practice[d.day-1],...w.quiz].join(' ')).includes(q))
  if(!matches.length)return
  results+=matches.length
- html+=`<details ${q||day>7*i&&day<=7*i+7?'open':''}><summary>${fa(i+1)} · ${w.name}<small data-count="${i}"></small></summary>${matches.map(dailyLink).join('')}</details>`
+ html+=`<h2>هفتهٔ ${fa(i+1)} · ${w.name}</h2>${matches.map(dailyLink).join('')}`
  })
  chapter.innerHTML=html+(results?'':'<p>درسی پیدا نشد. یک واژهٔ کوتاه‌تر وارد کن.</p>')
  progress()
@@ -145,20 +149,38 @@ const quizzes=()=>'<h1>هشت معما</h1><p>هر گزینه را که انتخ
 function outline(){
  observer?.disconnect()
  const hs=all('#lesson h2')
- $('#outline').innerHTML=hs.map((h,i)=>`<a href="#section${i}" data-jump="${i}">${h.textContent}</a>`).join('')
+ $('#outline').innerHTML='<h2>در این صفحه</h2>'+hs.map((h,i)=>`<a href="#section${i}" data-jump="${i}">${h.textContent}</a>`).join('')
  observer=new IntersectionObserver(entries=>{for(const entry of entries)if(entry.isIntersecting)all('[data-jump]').forEach((a,i)=>a.classList.toggle('current',hs[i]===entry.target))},{rootMargin:'-10% 0px -66% 0px'})
  hs.forEach((h,i)=>{h.id='section'+i;observer.observe(h)})
+}
+function readingProgress(){
+ const height=document.documentElement.scrollHeight-innerHeight
+ $('#progress').style.width=(height>0?Math.min(100,100*scrollY/height):0)+'%'
+}
+window.addEventListener('scroll',readingProgress,{passive:true})
+function guide(){
+ return `<h1>هنر استنتاج</h1>
+ <p><a href="#books">کتابخانهٔ دوره</a> · <a href="#weeks">برنامهٔ ۵۶ روزه</a> · <a href="#tools">ابزارهای تمرین</a> · <a href="#notes">دفتر من</a></p>
+ <p>کنار فنجان روی میز یک حلقهٔ قهوه‌ای مانده و درِ خودکار باز است. از کجا می‌فهمی صاحب میز با عجله رفته؟ کدام بخش این روایت را واقعاً دیده‌ای و کدام بخش را خودت به آن اضافه کرده‌ای؟</p>
+ <p>در <strong>هشت هفته</strong> یاد می‌گیری جزئیات را ثبت کنی، برای یک اتفاق چند توضیح بسازی و با رسیدن شواهد تازه در نتیجه‌گیری‌ات تجدیدنظر کنی. هر روز یک خلاصهٔ فارسی، دو نکته و یک مثال با پاسخ تشریحی دارد.</p>
+ <p><strong>از اینجا شروع کن.</strong> در <a href="#d1">روز اول</a> روی «نمایش میز تازه» بزن. یک دقیقه به وسایل نگاه کن. وقتی تصویر پنهان شد، ده جزئیات را از حافظه بنویس. پیش از بازبینی تصویر، کنار هر مورد بنویس چند درصد به آن اطمینان داری.</p>
+ <h2>هر روز چطور تمرین کنی؟</h2>
+ <ul><li><strong>۱۵ تا ۲۵ دقیقه مطالعه.</strong> خلاصه و نکته‌ها را بخوان. قبل از باز کردن پاسخ مثال، توضیح خودت را بنویس.</li>
+ <li><strong>۱۰ تا ۱۵ دقیقه تمرین.</strong> در دفتر همان روز، مشاهده و حدس را جدا ثبت کن. بنویس چه شاهدی می‌تواند نظرت را عوض کند.</li>
+ <li><strong>مرور هفتگی.</strong> روز پنجم پرونده را حل کن و روز هفتم به <a href="#quiz">معمای هفته</a> پاسخ بده. یک خطای پرتکرار را برای هفتهٔ بعد انتخاب کن.</li></ul>
+ <h2>مسیر هفته‌ها</h2><ol>${weeks.map((w,i)=>`<li><a href="#d${7*i+1}">${w.name}</a> — ${w.goal}</li>`).join('')}</ol>
+ <h2>چطور از کتاب‌ها استفاده کنی؟</h2><p>در پایان هر درس، «مطالعهٔ بیشتر» کتاب انگلیسی و شمارهٔ صفحه‌ها را نشان می‌دهد. متن گزیدهٔ ۱۳۸ صفحه‌ای را می‌توانی همان‌جا باز کنی. برای پیدا کردن درس از روی شمارهٔ صفحه به <a href="#books">کتابخانه</a> برو.</p>
+ <h2>ادامه و ذخیرهٔ پیشرفت</h2><p>پایان هر تمرین تیک همان روز را بزن. <a href="#d${resume()}">روز ${fa(resume())}</a> را از بالای صفحه هم می‌توانی باز کنی. یادداشت‌ها در همین مرورگر می‌مانند. قبل از عوض کردن دستگاه از پایین صفحه پشتیبان بگیر.</p>`
 }
 function render(){
  clearInterval(countdown)
  drawer(false);query.value=''
- route=location.hash.slice(1)||'d'+resume()
+ route=location.hash.slice(1)||'guide'
  if(/^w[1-8]$/.test(route))route='d'+(7*(Number(route[1])-1)+1)
- const views={books,quiz:quizzes,notes,weeks:directory,tools}
+ const views={guide,books,quiz:quizzes,notes,weeks:directory,tools}
  const other=Object.hasOwn(views,route)
  day=other?0:/^d([1-9]|[1-4]\d|5[0-6])$/.test(route)?Number(route.slice(1)):resume()
  const wi=Math.floor((day-1)/7)
- all('#tabs a').forEach(a=>a.classList.toggle('active',a.hash==='#'+(day?'weeks':route)))
  lesson.innerHTML=other?views[route]():renderDay(day)
  $('#context').innerHTML=day?'<b>معیار این هفته</b><p>'+weeks[wi].goal+'</p><small>پنج روز اصلی و دو روز تکمیلی</small>':'<a href="#d'+resume()+'">ادامهٔ مطالعه</a>'
  $('#pager').innerHTML=day?(day>1?'<a href="#d'+(day-1)+'">قبلی · '+dayName(day-1)+'</a>':'<a href="#weeks">نقشهٔ دوره</a>')+(day<56?'<a href="#d'+(day+1)+'">بعدی · '+dayName(day+1)+'</a>':'<a href="#notes">مرور دفتر</a>'):'<a href="#d'+resume()+'">بازگشت به درس</a>'
@@ -168,10 +190,11 @@ function render(){
  if($('#found'))findPage()
  navigation();outline();window.scrollTo(0,0)
  const current=$('#chapters a.active')
- if(current)$('#library').scrollTop=Math.max(0,current.offsetTop-230)
+ $('#library').scrollTop=current?Math.max(0,current.offsetTop-320):0
+ readingProgress()
 }
 function resize(amount){
- state.font=Math.max(15,Math.min(24,(Number(state.font)||17)+amount))
+ state.font=Math.max(15,Math.min(24,(Number(state.font)||16)+amount))
  document.documentElement.style.setProperty('--size',state.font+'px')
  if(amount)save()
 }
@@ -211,7 +234,7 @@ query.oninput=navigation
 document.onkeydown=e=>{
  if(e.key==='Escape')drawer(false)
  if(e.key==='/'&&!e.ctrlKey&&!e.metaKey&&!e.target.matches('input,textarea,select')){
- e.preventDefault();if(matchMedia('(max-width:840px)').matches)drawer(true);$('#library').scrollTop=0;query.focus()}
+ e.preventDefault();if(matchMedia('(max-width:810px)').matches)drawer(true);$('#library').scrollTop=0;query.focus()}
 }
 lesson.oninput=e=>{
  const el=e.target

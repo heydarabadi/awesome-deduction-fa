@@ -2,7 +2,7 @@
 
 # هنر استنتاج · Awesome Deduction FA
 
-**[شروع دوره](https://heydarabadi.github.io/awesome-deduction-fa/#d1)** · [کتابخانه](https://heydarabadi.github.io/awesome-deduction-fa/#books) · [نسخهٔ متنی](docs/fa/README.md) · [معماها](labs/README.md) · [نمونهٔ حل](examples/README.md)
+[راهنمای مطالعه](https://heydarabadi.github.io/awesome-deduction-fa/) · **[شروع دوره](https://heydarabadi.github.io/awesome-deduction-fa/#d1)** · [کتابخانه](https://heydarabadi.github.io/awesome-deduction-fa/#books) · [نسخهٔ متنی](docs/fa/README.md) · [معماها](labs/README.md) · [نمونهٔ حل](examples/README.md)
 
 از یک حلقهٔ قهوه‌ای زیر فنجان چه می‌شود فهمید؟ آیا صاحب میز با عجله رفته است؟ در این دورهٔ فارسی یاد می‌گیرید مشاهده را از تفسیر جدا کنید، چند توضیح رقیب بسازید و با شواهد تازه در نتیجه‌گیری خود تجدیدنظر کنید.
 
@@ -12,7 +12,7 @@
 
 [نقشهٔ هشت هفته](https://heydarabadi.github.io/awesome-deduction-fa/#weeks) · [ابزارها](https://heydarabadi.github.io/awesome-deduction-fa/#tools) · [آزمون هشت هفته](https://heydarabadi.github.io/awesome-deduction-fa/#quiz) · [دفتر من](https://heydarabadi.github.io/awesome-deduction-fa/#notes)
 
-۱. از فهرست سمت راست یک روز را انتخاب کنید. در موبایل فهرست را از بالای صفحه باز کنید. کلید «/» جست‌وجو در متن درس‌ها و مثال‌ها را فعال می‌کند.
+۱. در صفحهٔ اول راهنمای مطالعه را بخوانید و از فهرست شماره‌دار سمت راست یک روز را انتخاب کنید. فهرست سمت چپ در نمایشگرهای بزرگ به بخش‌های همان صفحه می‌رود. نوار آبی بالای صفحه جای شما را در متن و شمارندهٔ پایین فهرست تعداد روزهای تکمیل‌شده را نشان می‌دهد. در موبایل فهرست را از بالای صفحه باز کنید. کلید «/» جست‌وجو در متن درس‌ها و مثال‌ها را فعال می‌کند.
 
 ۲. خلاصهٔ فارسی و دو نکته را بخوانید، به سؤال مثال جواب بدهید و سپس «پاسخ و دلیل» را باز کنید. برای درس‌های گزیدهٔ دوره، متن انگلیسی صفحه‌های تعیین‌شده هم داخل همان درس است.
 

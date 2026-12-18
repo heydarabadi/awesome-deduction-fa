@@ -9,20 +9,25 @@
 </head>
 <body>
 <header><div class="bar">
-<button id="menu" aria-label="فهرست درس‌ها" aria-expanded="false" aria-controls="library">☰</button>
-<a class="brand" href="#weeks"><svg width="35" height="35" viewBox="0 0 42 42" aria-hidden="true"><rect width="42" height="42" rx="12" fill="#164fb0"/><g stroke="white" fill="none" stroke-width="2.6" stroke-linecap="round"><circle cx="18" cy="18" r="10"/><path d="M25 25l8 8M13 18a5 5 0 0 1 5-5" /></g><circle cx="20" cy="20" r="2.8" fill="#75edd5"/></svg>هنر استنتاج</a>
-<nav id="tabs"><a href="#weeks">درس‌ها</a><a href="#books">کتابخانه</a><a href="#quiz">معماها</a><a href="#tools">ابزارها</a><a href="#notes">دفتر من</a></nav>
-<a id="resume" class="button"></a>
-</div><progress id="progress" max="56" value="0" aria-label="پیشرفت دوره"></progress></header>
-<button id="shade" hidden aria-label="بستن فهرست"></button>
+<button id="menu" aria-label="فهرست درس‌ها" aria-controls="library" aria-expanded="false">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+      <a id="brand" href="#guide"><svg width="36" height="36" viewBox="0 0 40 40" aria-hidden="true"><path fill="#1856bd" d="M20 0 38 10v20L20 40 2 30V10Z"/><g stroke="white" fill="none" stroke-width="2.6" stroke-linecap="round"><circle cx="18" cy="18" r="9"/><path d="M25 25l6 6M13 18a5 5 0 0 1 5-5"/></g><circle cx="31" cy="31" r="3.1" fill="#7cf2d3"/></svg>هنر استنتاج</a>
+<div id="languages"><a href="#guide" id="guideLink">راهنما</a><a id="resume"></a></div>
+</div><div id="progress"></div></header>
+<div id="shade" hidden></div>
 <div class="layout"><aside id="library">
-<div class="search"><input id="query" type="search" aria-label="جست‌وجو در دوره" placeholder="جست‌وجوی عنوان، نکته یا روز"><kbd>/</kbd></div>
-<div class="line"><b>مسیر یادگیری</b><small id="score"></small></div>
-<nav id="chapters"></nav>
+<label class="find">
+        <svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6"/></svg>
+        <input type="search" id="query" autocomplete="off" aria-label="جست‌وجو در کتاب" placeholder="جست‌وجو در کتاب">
+        <kbd>/</kbd>
+      </label>
+      <nav id="chapters"></nav>
+<div class="record"><span id="score"></span><progress id="completion" max="56" aria-label="پیشرفت دوره"></progress></div>
 </aside>
 <main><div id="status" role="status"></div><article id="lesson" tabindex="-1"></article><nav id="pager"></nav>
-<footer>یادداشت‌ها در همین مرورگر می‌مانند. برای انتقال یا نگهداری یک نسخه، پشتیبان بگیر.
-<div class="row"><button id="backup">دریافت پشتیبان</button><button id="restore">بازیابی پشتیبان</button><input id="file" type="file" accept=".json" hidden><a href="https://github.com/heydarabadi/awesome-deduction-fa" target="_blank" rel="noopener">راهنمای GitHub ↗</a></div></footer></main>
-<aside id="rail"><b>در این صفحه</b><nav id="outline"></nav><div class="row"><button id="larger" aria-label="افزایش اندازه متن">آ +</button><button id="smaller" aria-label="کاهش اندازه متن">آ −</button><button id="print">چاپ</button></div><div id="context"></div></aside></div>
+<div id="context"></div><footer>یادداشت‌ها در همین مرورگر می‌مانند. برای انتقال یا نگهداری یک نسخه، پشتیبان بگیر.
+<div class="row"><button id="backup">دریافت پشتیبان</button><button id="restore">بازیابی پشتیبان</button><input id="file" type="file" accept=".json" hidden><a href="https://github.com/heydarabadi/awesome-deduction-fa" target="_blank" rel="noopener">راهنمای GitHub ↗</a></div>
+<div class="row"><button id="larger" aria-label="افزایش اندازه متن">آ +</button><button id="smaller" aria-label="کاهش اندازه متن">آ −</button><button id="print">چاپ</button></div></footer></main><nav id="outline"></nav></div>
 <noscript>برای مطالعه جاوااسکریپت مرورگر را فعال کنید.</noscript>
 <script>{{data}}</script><script>{{js}}</script></body></html>
